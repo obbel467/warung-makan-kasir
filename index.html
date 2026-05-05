@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir Warung Makan - Sistem POS Gratis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+    <meta name="theme-color" content="#ff6b6b">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">🍽️ Warung Makan</div>
+                <h1>Kasir Digital</h1>
+                <div class="transaction-id">Transaksi #<span id="transId">001</span></div>
+            </div>
+        </header>
+
+        <div class="main-grid">
+            <!-- Input Section -->
+            <div class="input-section">
+                <h2>➕ Tambah Pesanan</h2>
+                
+                <div class="input-group">
+                    <label>📦 Nama Menu:</label>
+                    <input type="text" id="itemName" placeholder="Nasi Goreng, Ayam Bakar...">
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>💰 Harga:</label>
+                        <input type="number" id="itemPrice" placeholder="15000" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label>🔢 Qty:</label>
+                        <input type="number" id="itemQty" placeholder="1" min="1" value="1">
+                    </div>
+                </div>
+
+                <div class="quick-menu">
+                    <h3>Menu Cepat:</h3>
+                    <div class="quick-buttons">
+                        <button class="quick-btn" data-name="Nasi Goreng" data-price="15000">Nasi Goreng<br>Rp15rb</button>
+                        <button class="quick-btn" data-name="Ayam Bakar" data-price="20000">Ayam Bakar<br>Rp20rb</button>
+                        <button class="quick-btn" data-name="Mie Goreng" data-price="12000">Mie Goreng<br>Rp12rb</button>
+                        <button class="quick-btn" data-name="Es Teh" data-price="4000">Es Teh<br>Rp4rb</button>
+                    </div>
+                </div>
+
+                <button class="btn-primary btn-add" onclick="addItem()">
+                    ➕ Tambah ke Keranjang
+                </button>
+            </div>
+
+            <!-- Cart & Payment -->
+            <div class="cart-section">
+                <div class="cart-header">
+                    <h2>🛒 Keranjang (<span id="cartCount">0</span>)</h2>
+                    <button class="btn-danger btn-sm" onclick="clearCart()">
+                        🗑️ Kosongkan
+                    </button>
+                </div>
+
+                <div id="cartItems" class="cart-items"></div>
+
+                <div class="payment-section">
+                    <div class="total-display">
+                        <div>Total Belanja: <span id="subtotal">Rp 0</span></div>
+                        <div>Diskon (10%): <span id="discount">Rp 0</span></div>
+                        <hr>
+                        <div class="grand-total">Total Bayar: <span id="grandTotal">Rp 0</span></div>
+                    </div>
+
+                    <div class="payment-input">
+                        <label>💳 Bayar:</label>
+                        <input type="number" id="paymentAmount" placeholder="0" min="0">
+                    </div>
+
+                    <div class="payment-info">
+                        <div>Kembali: <span id="change">Rp 0</span></div>
+                    </div>
+
+                    <button class="btn-success btn-large" onclick="processPayment()">
+                        ✅ Proses Pembayaran
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receipt Modal -->
+        <div class="modal" id="receiptModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>✅ Struk Pembayaran</h3>
+                    <span class="close" onclick="closeReceipt()">&times;</span>
+                </div>
+                <div id="receiptContent" class="receipt-content"></div>
+                <div class="modal-actions">
+                    <button class="btn-success" onclick="printReceipt()">🖨️ Cetak</button>
+                    <button class="btn-primary" onclick="newTransaction()">🔄 Transaksi Baru</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
